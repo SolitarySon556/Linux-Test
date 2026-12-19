@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux+ Prep — CompTIA Linux+ (XK0-006) Practice App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.16s ease;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col items-center justify-start sm:justify-center p-0 sm:p-4">
+
+    <!-- Mobile-First App Container (max-w-[540px]) -->
+    <main id="app-container" class="w-full max-w-[540px] bg-white sm:rounded-3xl sm:shadow-xl sm:border sm:border-slate-200/90 min-h-screen sm:min-h-[720px] flex flex-col justify-between overflow-hidden relative">
+
+        <!-- ==================== 1. MAIN HOME SCREEN ==================== -->
+        <section id="screen-home" class="p-5 sm:p-7 flex-1 flex flex-col justify-between fade-in">
+            <div>
+                <!-- Top Header Bar with Top-Right History & Reset Controls -->
+                <header class="flex items-start justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center shadow-md shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">XK0-006 (V8)</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">90 Qs</span>
+                            </div>
+                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">CompTIA Linux+</h1>
+                        </div>
+                    </div>
+
+                    <!-- Top-Right Corner Controls: 30d History & Reset -->
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button id="btn-open-history" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition border border-indigo-200/70" title="View 30-Day Score History">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span>30d History</span>
+                            <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">0</span>
+                        </button>
+
+                        <button id="btn-reset-scores" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 font-bold text-xs transition border border-slate-200/80 hover:border-rose-200" title="Reset All Test Scores">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Reset</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 30-Day Rolling Performance Summary Strip -->
+                <div class="grid grid-cols-3 gap-2.5 bg-slate-900 text-white rounded-2xl p-3.5 mb-5 shadow-sm">
+                    <div class="text-center border-r border-slate-700/80 pr-2">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">30-Day Avg</div>
+                        <div id="home-stat-avg" class="text-lg sm:text-xl font-extrabold text-amber-400 mt-0.5">—</div>
+                    </div>
+                    <div class="text-center border-r border-slate-700/80 px-2">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Tests (30d)</div>
+                        <div id="home-stat-count" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</div>
+                    </div>
+                    <div class="text-center pl-2">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Scale</div>
+                        <div id="home-stat-scale" class="text-lg sm:text-xl font-extrabold text-indigo-300 mt-0.5">—</div>
+                    </div>
+                </div>
+
+                <!-- Session Length Toggle & Domain Header -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Select Exam Domain</span>
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/70" role="group" aria-label="Questions per domain quiz">
+                        <button type="button" id="len-btn-10" onclick="setDomainQuizLength(10)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
+                            10 Qs
+                        </button>
+                        <button type="button" id="len-btn-18" onclick="setDomainQuizLength(18)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">
+                            All 18 Qs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Weighted Practice Exam + 5 Official XK0-006 Domains -->
+                <div class="space-y-2.5" id="domain-cards-container">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <footer class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span>Passing target: 720 / 900 (~80%)</span>
+                <span>Rolling 30-day local history</span>
+            </footer>
+        </section>
+
+        <!-- ==================== 2. QUIZ GAMEPLAY SCREEN ==================== -->
+        <section id="screen-quiz" class="hidden flex-1 flex flex-col justify-between p-5 sm:p-7 fade-in">
+            <div>
+                <!-- Quiz Top Bar -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <button id="btn-exit-quiz" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-2 rounded-xl transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Exit
+                    </button>
+
+                    <span id="quiz-domain-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 truncate max-w-[205px]">
+                        Domain 1.0
+                    </span>
+
+                    <span id="quiz-counter" class="text-xs sm:text-sm font-extrabold text-slate-700 tabular-nums">
+                        Question 1 of 10
+                    </span>
+                </div>
+
+                <!-- Smooth Visual Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                    <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+                </div>
+
+                <!-- Topic Tag & Scenario Prompt -->
+                <div class="mb-5">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span id="question-subtopic" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+                            Subtopic
+                        </span>
+                        <span id="live-score-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">
+                            Score: 0
+                        </span>
+                    </div>
+                    <h2 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                        Loading question...
+                    </h2>
+                </div>
+
+                <!-- Multiple Choice Options (A, B, C, D) -->
+                <div id="options-container" class="space-y-2.5">
+                    <!-- Buttons injected dynamically -->
+                </div>
+
+                <!-- Immediate Explanation Box -->
+                <div id="explanation-box" class="hidden mt-4 p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed fade-in">
+                    <div class="flex items-center gap-1.5 font-extrabold mb-1" id="explanation-title"></div>
+                    <p id="explanation-text" class="text-slate-700"></p>
+                </div>
+            </div>
+
+            <!-- Next Button Footer -->
+            <div class="mt-6 pt-2">
+                <button id="btn-next-question" type="button" class="hidden w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                    <span id="btn-next-label">Next Question</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULTS & REVIEW SCREEN ==================== -->
+        <section id="screen-results" class="hidden flex-1 flex flex-col justify-between p-5 sm:p-7 fade-in">
+            <div class="overflow-y-auto max-h-[calc(100vh-145px)] sm:max-h-[565px] pr-1">
+                <!-- CompTIA Linux+ Scaled Score Banner -->
+                <div id="score-banner" class="rounded-3xl p-5 sm:p-6 text-center text-white bg-gradient-to-br from-slate-900 to-indigo-900 shadow-lg mb-5">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-2">
+                        <span id="result-domain-label">Domain 1.0</span>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-4 my-2">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-white/70 font-semibold">Raw Score</div>
+                            <div class="text-3xl sm:text-4xl font-extrabold">
+                                <span id="result-score">8</span><span class="text-lg text-white/70">/<span id="result-total">10</span></span>
+                            </div>
+                        </div>
+                        <div class="h-10 w-px bg-white/20"></div>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-white/70 font-semibold">CompTIA Scale</div>
+                            <div class="text-3xl sm:text-4xl font-extrabold">
+                                <span id="result-scaled">740</span><span class="text-lg text-white/70">/900</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="result-status-pill" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 mb-2">
+                        PASSING PACE (720+ Target)
+                    </div>
+
+                    <p id="result-feedback" class="text-xs sm:text-sm text-white/90 bg-white/10 rounded-2xl p-3 mt-1">
+                        Result saved to your 30-day score history.
+                    </p>
+                </div>
+
+                <!-- Accordion Review Header -->
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-sm font-extrabold text-slate-900">Question Review</h3>
+                    <span class="text-[11px] font-medium text-slate-500">Tap any question to expand</span>
+                </div>
+
+                <div id="review-list" class="space-y-2 pb-3">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5 bg-white">
+                <button id="btn-retake" type="button" class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-200 transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Retake (New Set)
+                </button>
+                <button id="btn-choose-domain" type="button" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 30-DAY SCORE HISTORY SCREEN ==================== -->
+        <section id="screen-history" class="hidden flex-1 flex flex-col justify-between p-5 sm:p-7 fade-in">
+            <div class="overflow-y-auto max-h-[calc(100vh-135px)] sm:max-h-[580px] pr-1">
+                <!-- Top Bar -->
+                <div class="flex items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-2">
+                        <button id="btn-close-history" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Back to Home">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 leading-tight">30-Day Score History</h2>
+                            <p class="text-xs text-slate-500">Entries older than 30 days are auto-pruned</p>
+                        </div>
+                    </div>
+
+                    <button id="btn-history-reset" type="button" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200/80 transition">
+                        Reset All
+                    </button>
+                </div>
+
+                <!-- 30-Day Aggregate Metrics -->
+                <div class="grid grid-cols-3 gap-2.5 mb-5">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Attempts</div>
+                        <div id="hist-total-attempts" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg Score</div>
+                        <div id="hist-avg-pct" class="text-xl font-extrabold text-indigo-600 mt-0.5">—</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pass Rate</div>
+                        <div id="hist-pass-rate" class="text-xl font-extrabold text-emerald-600 mt-0.5">—</div>
+                    </div>
+                </div>
+
+                <!-- Domain Breakdown Progress Bars -->
+                <div class="mb-5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">30-Day Domain Averages</h3>
+                    <div id="hist-domain-breakdown" class="space-y-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Chronological Attempt Log -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Recent Test Log (Last 30 Days)</h3>
+                    <div id="hist-log-list" class="space-y-2 pb-2">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+                <button id="btn-history-back-bottom" type="button" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- Custom Confirmation Modal (No browser alert/confirm) -->
+        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Confirm Action</h3>
+                <p id="modal-message" class="text-sm text-slate-600 mb-6">Are you sure?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="modal-cancel" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        Cancel
+                    </button>
+                    <button id="modal-confirm" type="button" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * COMPTIA LINUX+ V8 (XK0-006) QUESTION BANK
+         * 90 Unique Original Scenario-Based Questions (18 per Official Exam Domain)
+         * ============================================================================
+         */
+        const DOMAINS = [
+            {
+                id: 'd1',
+                code: '1.0',
+                title: 'System Management',
+                shortTitle: '1.0 System Mgmt',
+                weight: 23,
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                borderHover: 'hover:border-emerald-500',
+                desc: 'Boot process, FHS, kernel modules, LVM/RAID/fstab, networking, shell tools, backups & KVM.'
+            },
+            {
+                id: 'd2',
+                code: '2.0',
+                title: 'Services & User Management',
+                shortTitle: '2.0 Services & Users',
+                weight: 20,
+                badgeClass: 'bg-sky-100 text-sky-800',
+                borderHover: 'hover:border-sky-500',
+                desc: 'Files/links, local accounts, processes, cron/at, apt/dnf packages, systemd & containers.'
+            },
+            {
+                id: 'd3',
+                code: '3.0',
+                title: 'Security',
+                shortTitle: '3.0 Security',
+                weight: 18,
+                badgeClass: 'bg-rose-100 text-rose-800',
+                borderHover: 'hover:border-rose-500',
+                desc: 'PAM/LDAP/Kerberos, auditing, firewalls, SELinux/ACLs, SSH hardening, LUKS2/GPG & OpenSCAP.'
+            },
+            {
+                id: 'd4',
+                code: '4.0',
+                title: 'Automation, Orchestration & Scripting',
+                shortTitle: '4.0 Automation',
+                weight: 17,
+                badgeClass: 'bg-amber-100 text-amber-800',
+                borderHover: 'hover:border-amber-500',
+                desc: 'Bash scripting, Python basics, Ansible/Puppet/Terraform, Git, CI/CD & AI code review.'
+            },
+            {
+                id: 'd5',
+                code: '5.0',
+                title: 'Troubleshooting',
+                shortTitle: '5.0 Troubleshooting',
+                weight: 22,
+                badgeClass: 'bg-indigo-100 text-indigo-800',
+                borderHover: 'hover:border-indigo-500',
+                desc: 'Methodology, GRUB failures, systemd logs, disk/inodes, SELinux denials, DNS & performance.'
+            }
+        ];
+
+        const QUESTION_BANK = {
+            // =========================================================================
+            // DOMAIN 1.0: SYSTEM MANAGEMENT (23% Weight — 18 Questions)
+            // =========================================================================
+            d1: [
+                {
+                    subtopic: "1.1 Boot Process & GRUB",
+                    q: "After modifying /etc/default/grub to add a kernel parameter on an Ubuntu UEFI server, which command regenerates the active GRUB configuration file?",
+                    options: ["update-grub", "grub-install /dev/sda", "systemctl reload grub", "dracut --regenerate-all"],
+                    answer: "update-grub",
+                    rationale: "update-grub (a wrapper for grub-mkconfig -o /boot/grub/grub.cfg) writes changes from /etc/default/grub into the active GRUB menu configuration."
+                },
+                {
+                    subtopic: "1.1 Boot Process (initrd)",
+                    q: "During Linux startup, what is the primary purpose of loading the initial RAM disk (initrd/initramfs) before mounting the real root filesystem?",
+                    options: ["Provides temporary drivers and modules needed to access root storage", "Starts the graphical display manager early", "Executes user cron jobs prior to login", "Assigns DHCP addresses to container bridges"],
+                    answer: "Provides temporary drivers and modules needed to access root storage",
+                    rationale: "initramfs contains essential storage, LVM, RAID, or encryption drivers required for the kernel to mount the real root filesystem."
+                },
+                {
+                    subtopic: "1.2 Filesystem Hierarchy Standard (FHS)",
+                    q: "According to the Filesystem Hierarchy Standard, which directory holds variable runtime data such as PID files, Unix sockets, and transient service locks cleared on reboot?",
+                    options: ["/run", "/etc", "/opt", "/srv"],
+                    answer: "/run",
+                    rationale: "/run is a tmpfs filesystem dedicated to volatile runtime state information (PID files, sockets, lock files) created since the last boot."
+                },
+                {
+                    subtopic: "1.3 Kernel Modules",
+                    q: "An administrator needs to load the 'bonding' kernel module along with all of its required dependent modules immediately. Which command should they run?",
+                    options: ["modprobe bonding", "insmod bonding", "lsmod bonding", "rmmod bonding"],
+                    answer: "modprobe bonding",
+                    rationale: "modprobe intelligently resolves and loads module dependencies automatically, whereas insmod requires an exact .ko path and ignores dependencies."
+                },
+                {
+                    subtopic: "1.3 Kernel Modules & initramfs",
+                    q: "After blacklisting a problematic storage driver inside /etc/modprobe.d/ on a RHEL-based server, which tool rebuilds the initramfs so the change applies at early boot?",
+                    options: ["dracut -f", "lsmod --rebuild", "sysctl -p", "partprobe"],
+                    answer: "dracut -f",
+                    rationale: "On RHEL/Fedora systems, dracut generates and updates the initramfs image so early-boot module rules take effect."
+                },
+                {
+                    subtopic: "1.4 Storage & LVM",
+                    q: "You have added 20 GB of free space to the 'vg_data' volume group and want to expand the mounted XFS logical volume /dev/vg_data/lv_app to use all remaining free space. Which command accomplishes both steps safely?",
+                    options: ["lvextend -l +100%FREE -r /dev/vg_data/lv_app", "vgextend -r /dev/vg_data/lv_app", "resize2fs /dev/vg_data/lv_app", "mkfs.xfs -f /dev/vg_data/lv_app"],
+                    answer: "lvextend -l +100%FREE -r /dev/vg_data/lv_app",
+                    rationale: "lvextend with -r automatically invokes the appropriate filesystem resize tool (xfs_growfs for XFS or resize2fs for ext4) after expanding the logical volume."
+                },
+                {
+                    subtopic: "1.4 Storage & RAID (mdadm)",
+                    q: "Which mdadm command displays the current sync status, array level, and active/failed member drives of /dev/md0?",
+                    options: ["mdadm --detail /dev/md0", "mdadm --zero-superblock /dev/md0", "lsblk --raid /dev/md0", "mkfs.md /dev/md0"],
+                    answer: "mdadm --detail /dev/md0",
+                    rationale: "mdadm --detail /dev/md0 provides comprehensive health, rebuild progress, and component drive status for a Linux software RAID array."
+                },
+                {
+                    subtopic: "1.4 Persistent Mounts (/etc/fstab)",
+                    q: "Why is it best practice to reference partitions by UUID rather than /dev/sdb1 inside /etc/fstab?",
+                    options: ["UUIDs remain constant even if kernel drive enumeration order changes", "UUIDs automatically enable disk encryption", "UUIDs double sequential read throughput", "UUIDs are required for all ext4 mounts"],
+                    answer: "UUIDs remain constant even if kernel drive enumeration order changes",
+                    rationale: "Device names like /dev/sdb1 can shift across reboots or hardware changes; UUIDs uniquely identify each filesystem regardless of bus order."
+                },
+                {
+                    subtopic: "1.4 Filesystems (ext4/xfs/btrfs)",
+                    q: "Which Linux filesystem natively supports built-in Copy-on-Write (CoW) snapshots, subvolumes, and integrated data checksumming without requiring LVM?",
+                    options: ["Btrfs", "ext3", "FAT32", "ISO9660"],
+                    answer: "Btrfs",
+                    rationale: "Btrfs is a modern Copy-on-Write filesystem with native subvolumes, instant snapshots, compression, and metadata/data checksums."
+                },
+                {
+                    subtopic: "1.4 Network File System (NFS)",
+                    q: "After exporting a directory in /etc/exports on an NFS server, which command applies the new export rules without restarting the NFS service?",
+                    options: ["exportfs -ra", "mount -a", "nfsstat -r", "showmount -e"],
+                    answer: "exportfs -ra",
+                    rationale: "exportfs -ra re-exports all directories defined in /etc/exports cleanly without dropping existing NFS sessions."
+                },
+                {
+                    subtopic: "1.5 Networking Commands",
+                    q: "Which modern command replaces netstat to list all listening TCP sockets along with the process name and PID owning each port?",
+                    options: ["ss -tlnp", "ip addr show", "dig -t TCP", "nmcli socket list"],
+                    answer: "ss -tlnp",
+                    rationale: "ss (socket statistics) with -t (TCP), -l (listening), -n (numeric), and -p (process) is the fast modern replacement for netstat."
+                },
+                {
+                    subtopic: "1.5 DNS Diagnostics",
+                    q: "You want to query DNS server 8.8.8.8 directly for the MX mail exchange records of example.com using a command-line utility. Which command works best?",
+                    options: ["dig @8.8.8.8 example.com MX", "ip route get 8.8.8.8", "ss -u 8.8.8.8", "nmcli dns mx example.com"],
+                    answer: "dig @8.8.8.8 example.com MX",
+                    rationale: "dig lets you specify a target resolver with @server and a specific record type such as MX, A, TXT, or AAAA."
+                },
+                {
+                    subtopic: "1.5 Network Configuration (nmcli)",
+                    q: "Which NetworkManager CLI command activates an existing connection profile named 'eth0-static' immediately?",
+                    options: ["nmcli connection up eth0-static", "nmcli device status eth0-static", "ip link rename eth0-static", "systemctl enable eth0-static"],
+                    answer: "nmcli connection up eth0-static",
+                    rationale: "nmcli connection up <profile> brings a saved NetworkManager connection profile online and applies its IP/DNS settings."
+                },
+                {
+                    subtopic: "1.5 Packet Capture (tcpdump)",
+                    q: "Which tcpdump command captures all DNS traffic on interface ens33 and saves the raw packets to dns.pcap without performing reverse name lookups?",
+                    options: ["tcpdump -ni ens33 port 53 -w dns.pcap", "tcpdump -i ens33 -r dns.pcap", "tcpdump -c 53 ens33 > dns.txt", "ss -w dns.pcap port 53"],
+                    answer: "tcpdump -ni ens33 port 53 -w dns.pcap",
+                    rationale: "-n disables name resolution, -i selects the interface, port 53 filters DNS, and -w writes raw packets to a pcap file."
+                },
+                {
+                    subtopic: "1.6 Shell Operations & Text Processing",
+                    q: "Which command prints only the first column (username) of every line in /etc/passwd where the shell field matches '/bin/bash'?",
+                    options: ["awk -F: '$7 == \"/bin/bash\" {print $1}' /etc/passwd", "sed -n '1p' /etc/passwd", "grep -c bash /etc/passwd", "cut -d' ' -f1 /etc/passwd"],
+                    answer: "awk -F: '$7 == \"/bin/bash\" {print $1}' /etc/passwd",
+                    rationale: "awk -F: splits lines on colons, checks field 7 for /bin/bash, and prints field 1 (the username)."
+                },
+                {
+                    subtopic: "1.6 Shell Environment (PATH/.bashrc)",
+                    q: "A developer adds a custom script folder ~/bin to PATH for interactive non-login Bash shells. Which user file should be edited?",
+                    options: ["~/.bashrc", "/etc/fstab", "/etc/resolv.conf", "~/.ssh/config"],
+                    answer: "~/.bashrc",
+                    rationale: "~/.bashrc is sourced for every new interactive non-login Bash shell session, making it the standard place for user PATH exports and aliases."
+                },
+                {
+                    subtopic: "1.7 Backups (tar & rsync)",
+                    q: "Which rsync command mirrors /srv/data/ to a remote server while preserving permissions, timestamps, symlinks, and compressing data in transit?",
+                    options: ["rsync -avz /srv/data/ admin@backup:/mnt/data/", "tar -cvzf /srv/data/ admin@backup:/mnt/data/", "dd if=/srv/data/ of=/mnt/data/", "cp -r /srv/data/ admin@backup:/mnt/data/"],
+                    answer: "rsync -avz /srv/data/ admin@backup:/mnt/data/",
+                    rationale: "rsync -a (archive mode) preserves metadata and symlinks, -v enables verbose output, and -z compresses file data during transfer."
+                },
+                {
+                    subtopic: "1.8 Virtualization (KVM/QEMU & virsh)",
+                    q: "Which virsh command lists all KVM virtual machines on a hypervisor, including both currently running and shut-off guests?",
+                    options: ["virsh list --all", "virsh dominfo", "lsmod | grep kvm", "qemu-img info --all"],
+                    answer: "virsh list --all",
+                    rationale: "By default virsh list shows only running domains; adding --all displays both active and inactive virtual machines."
+                }
+            ],
+
+            // =========================================================================
+            // DOMAIN 2.0: SERVICES AND USER MANAGEMENT (20% Weight — 18 Questions)
+            // =========================================================================
+            d2: [
+                {
+                    subtopic: "2.1 Files & Links",
+                    q: "What happens if you delete the original target file referenced by a symbolic (soft) link versus deleting one path of a hard link?",
+                    options: ["The symlink breaks (dangling), while the hard link retains full access to the data", "Both links are deleted immediately by the kernel", "The hard link breaks, while the symlink copies the file", "Data is lost as soon as either link is deleted"],
+                    answer: "The symlink breaks (dangling), while the hard link retains full access to the data",
+                    rationale: "A symlink points to a filename/path (becoming dangling if removed), whereas a hard link points directly to the inode, keeping data intact until the link count reaches zero."
+                },
+                {
+                    subtopic: "2.1 Finding Open Files (lsof)",
+                    q: "You attempt to unmount /mnt/usb, but Linux reports 'target is busy'. Which command identifies the exact processes currently holding open files on that mount point?",
+                    options: ["lsof +D /mnt/usb", "find /mnt/usb -type l", "stat /mnt/usb", "ls -la /mnt/usb"],
+                    answer: "lsof +D /mnt/usb",
+                    rationale: "lsof +D recursively lists open files and the PIDs/processes using them under the specified directory or mount point."
+                },
+                {
+                    subtopic: "2.1 File Metadata (stat & find)",
+                    q: "Which find command locates all regular files larger than 100 MB inside /var/log that were modified within the last 7 days?",
+                    options: ["find /var/log -type f -size +100M -mtime -7", "find /var/log -size 100M -atime +7", "ls -lh /var/log | grep 100M", "stat -c '%s' /var/log"],
+                    answer: "find /var/log -type f -size +100M -mtime -7",
+                    rationale: "-type f selects regular files, -size +100M matches files larger than 100 MB, and -mtime -7 matches files modified less than 7 days ago."
+                },
+                {
+                    subtopic: "2.2 Local User Accounts",
+                    q: "An administrator wants to add existing user 'jchen' to the supplementary group 'docker' without removing her from any of her current groups. Which command must be used?",
+                    options: ["usermod -aG docker jchen", "usermod -G docker jchen", "useradd -g docker jchen", "groupadd jchen docker"],
+                    answer: "usermod -aG docker jchen",
+                    rationale: "Using -a (append) together with -G (supplementary groups) adds the user to the new group while preserving existing group memberships."
+                },
+                {
+                    subtopic: "2.2 Account Aging (chage)",
+                    q: "Which command forces user 'mross' to change their password upon their very next login?",
+                    options: ["chage -d 0 mross", "passwd -l mross", "usermod -s /sbin/nologin mross", "userdel -r mross"],
+                    answer: "chage -d 0 mross",
+                    rationale: "Setting the last password change date (-d 0) with chage expires the password immediately, prompting a reset at the next login."
+                },
+                {
+                    subtopic: "2.2 Account Files (/etc/passwd & /etc/shadow)",
+                    q: "Where are hashed user passwords and password aging metadata securely stored on modern Linux distributions?",
+                    options: ["/etc/shadow", "/etc/passwd", "/etc/group", "/etc/login.defs"],
+                    answer: "/etc/shadow",
+                    rationale: "/etc/passwd is world-readable and holds 'x' placeholders, while /etc/shadow is root-restricted and stores salted password hashes and aging fields."
+                },
+                {
+                    subtopic: "2.2 Deleting Users",
+                    q: "An employee leaves the company, and you need to remove their account along with their home directory and mail spool. Which command performs this?",
+                    options: ["userdel -r jsmith", "userdel jsmith", "passwd -d jsmith", "groupdel jsmith"],
+                    answer: "userdel -r jsmith",
+                    rationale: "The -r option instructs userdel to remove the user's home directory and mail spool in addition to deleting the account entries."
+                },
+                {
+                    subtopic: "2.3 Process Management",
+                    q: "A rogue daemon with PID 4812 ignores graceful termination requests. Which command sends SIGKILL (signal 9) to force-terminate it immediately?",
+                    options: ["kill -9 4812", "kill -15 4812", "kill -1 4812", "renice 9 4812"],
+                    answer: "kill -9 4812",
+                    rationale: "SIGKILL (-9) cannot be caught or ignored by a process and instructs the kernel to terminate it immediately."
+                },
+                {
+                    subtopic: "2.3 Process Signals",
+                    q: "What does sending signal SIGHUP (kill -1) typically instruct a well-behaved Linux daemon such as sshd or nginx to do?",
+                    options: ["Reload its configuration files without dropping the main process", "Pause execution until SIGCONT is sent", "Core dump immediately to /tmp", "Lower its CPU nice priority"],
+                    answer: "Reload its configuration files without dropping the main process",
+                    rationale: "Many daemons trap SIGHUP (1) to re-read their configuration files gracefully without a full restart."
+                },
+                {
+                    subtopic: "2.3 Scheduled Jobs (cron)",
+                    q: "Which crontab schedule executes a backup script every Sunday at 2:30 AM?",
+                    options: ["30 2 * * 0 /opt/backup.sh", "2 30 * * 7 /opt/backup.sh", "30 2 0 * * /opt/backup.sh", "* 2 30 * 0 /opt/backup.sh"],
+                    answer: "30 2 * * 0 /opt/backup.sh",
+                    rationale: "Crontab fields are minute (30), hour (2), day-of-month (*), month (*), day-of-week (0 or 7 for Sunday)."
+                },
+                {
+                    subtopic: "2.3 One-Time Jobs (at)",
+                    q: "You need to execute a single maintenance script once tonight at 11:00 PM without creating a recurring schedule. Which utility is designed for this?",
+                    options: ["at 23:00", "crontab -e", "anacron", "systemctl daemon-reload"],
+                    answer: "at 23:00",
+                    rationale: "The at command schedules one-time tasks to run at a specified future date and time via the atd daemon."
+                },
+                {
+                    subtopic: "2.4 Package Management (Debian/Ubuntu)",
+                    q: "After manually installing a standalone .deb package with dpkg -i app.deb, missing dependency errors occur. Which command automatically resolves and installs the missing dependencies?",
+                    options: ["apt --fix-broken install", "dpkg --purge app.deb", "apt update --only-deps", "dnf autoremove"],
+                    answer: "apt --fix-broken install",
+                    rationale: "apt --fix-broken install (or apt -f install) queries configured repositories to fetch and install any unmet dependencies left by dpkg."
+                },
+                {
+                    subtopic: "2.4 Package Management (RHEL/Fedora)",
+                    q: "On a Rocky Linux server, which command queries the RPM database to identify which installed package owns the file /usr/bin/dig?",
+                    options: ["rpm -qf /usr/bin/dig", "rpm -qa dig", "dnf clean all", "apt-cache policy dig"],
+                    answer: "rpm -qf /usr/bin/dig",
+                    rationale: "rpm -qf (query file) maps any filesystem path back to the exact RPM package that installed it."
+                },
+                {
+                    subtopic: "2.5 systemd Services",
+                    q: "Which single systemctl command both starts the nginx service immediately and configures it to launch automatically on every future boot?",
+                    options: ["systemctl enable --now nginx", "systemctl restart nginx", "systemctl mask nginx", "systemctl status --boot nginx"],
+                    answer: "systemctl enable --now nginx",
+                    rationale: "The --now flag combines enable (creating boot target symlinks) with start (activating the unit immediately)."
+                },
+                {
+                    subtopic: "2.5 systemd Service Masking",
+                    q: "An administrator wants to ensure a conflicting service cannot be started manually OR automatically by any other dependency until explicitly unmasked. Which command achieves this?",
+                    options: ["systemctl mask cups.service", "systemctl stop cups.service", "systemctl disable cups.service", "systemctl reload cups.service"],
+                    answer: "systemctl mask cups.service",
+                    rationale: "Masking links the unit file to /dev/null, completely blocking both manual and dependency-triggered starts."
+                },
+                {
+                    subtopic: "2.5 systemd Logs (journalctl)",
+                    q: "Which journalctl command tails live log messages specifically for sshd.service in real time?",
+                    options: ["journalctl -fu sshd.service", "journalctl --list-boots", "journalctl -b -1", "systemctl log sshd.service"],
+                    answer: "journalctl -fu sshd.service",
+                    rationale: "-f follows new log entries in real time and -u filters strictly to the specified systemd unit."
+                },
+                {
+                    subtopic: "2.6 Containers (Docker/Podman)",
+                    q: "Which Docker/Podman flag runs a container in the background while mapping host port 8080 to container port 80?",
+                    options: ["-d -p 8080:80", "-it -v 8080:80", "--rm -e 8080:80", "-p 80:8080 --foreground"],
+                    answer: "-d -p 8080:80",
+                    rationale: "-d detaches the container to run in the background, and -p hostPort:containerPort publishes the container port to the host."
+                },
+                {
+                    subtopic: "2.6 Container Persistence",
+                    q: "Because container filesystems are ephemeral, which mechanism ensures a PostgreSQL container retains its database files after the container is removed and recreated?",
+                    options: ["Named volume or bind mount (-v)", "Container image layer caching", "Detached mode (-d)", "BRIDGE network driver"],
+                    answer: "Named volume or bind mount (-v)",
+                    rationale: "Mounting a persistent host directory (bind mount) or managed volume keeps database data outside the container's disposable writable layer."
+                }
+            ],
+
+            // =========================================================================
+            // DOMAIN 3.0: SECURITY (18% Weight — 18 Questions)
+            // =========================================================================
+            d3: [
+                {
+                    subtopic: "3.1 PAM Authentication",
+                    q: "In Linux PAM configuration files under /etc/pam.d/, which control flag means a module failure immediately denies access without processing later modules in the stack?",
+                    options: ["requisite", "optional", "sufficient", "include"],
+                    answer: "requisite",
+                    rationale: "requisite behaves like required but fails fast—returning authentication failure immediately upon error."
+                },
+                {
+                    subtopic: "3.1 Centralized Auth (LDAP/Kerberos)",
+                    q: "In a Kerberos-authenticated Linux environment, which command requests and caches a user's Ticket-Granting Ticket (TGT) from the KDC?",
+                    options: ["kinit", "klist", "kdestroy", "ldapsearch"],
+                    answer: "kinit",
+                    rationale: "kinit authenticates against the Key Distribution Center (KDC) and obtains an initial Kerberos TGT."
+                },
+                {
+                    subtopic: "3.2 Linux Auditing (auditd)",
+                    q: "Which auditd command searches kernel audit logs for all recorded events matching the key 'passwd_changes'?",
+                    options: ["ausearch -k passwd_changes", "auditctl -l", "rsyslogd -k passwd_changes", "journalctl -k passwd"],
+                    answer: "ausearch -k passwd_changes",
+                    rationale: "ausearch queries /var/log/audit/audit.log, and -k filters events tagged with a specific audit rule key."
+                },
+                {
+                    subtopic: "3.2 Centralized Logging (rsyslog)",
+                    q: "In /etc/rsyslog.conf, what does the forwarding syntax '*.* @@logserver.internal:514' instruct rsyslog to do?",
+                    options: ["Send all facilities and severities over TCP to logserver.internal:514", "Send only critical kernel logs over UDP", "Archive logs locally to /var/log/all", "Drop all duplicate syslog entries"],
+                    answer: "Send all facilities and severities over TCP to logserver.internal:514",
+                    rationale: "A single '@' sends over UDP, whereas double '@@' sends logs reliably over TCP."
+                },
+                {
+                    subtopic: "3.3 Firewalls (firewalld)",
+                    q: "After adding HTTP service access with 'firewall-cmd --permanent --add-service=http', why is the port still blocked until another command is run?",
+                    options: ["firewall-cmd --reload must apply permanent rules to runtime", "firewalld only works after a full OS reboot", "HTTP must be added via nftables instead", "The rule must be added to the drop zone"],
+                    answer: "firewall-cmd --reload must apply permanent rules to runtime",
+                    rationale: "--permanent writes to disk only; running firewall-cmd --reload loads permanent rules into the active runtime configuration."
+                },
+                {
+                    subtopic: "3.3 Firewalls (UFW)",
+                    q: "On an Ubuntu server running UFW, which command allows inbound SSH connections from only the corporate admin subnet 10.20.0.0/16?",
+                    options: ["ufw allow from 10.20.0.0/16 to any port 22 proto tcp", "ufw deny 22 from 10.20.0.0/16", "ufw route allow 22", "iptables -P INPUT DROP"],
+                    answer: "ufw allow from 10.20.0.0/16 to any port 22 proto tcp",
+                    rationale: "UFW supports source-restricted allow rules using 'allow from <CIDR> to any port <port> proto <proto>'."
+                },
+                {
+                    subtopic: "3.3 Firewalls & NAT (iptables/nftables)",
+                    q: "Which iptables table and chain are used to rewrite the source IP address of outbound private LAN packets to the router's public IP address?",
+                    options: ["nat table, POSTROUTING chain (MASQUERADE/SNAT)", "filter table, INPUT chain", "mangle table, OUTPUT chain", "raw table, PREROUTING chain"],
+                    answer: "nat table, POSTROUTING chain (MASQUERADE/SNAT)",
+                    rationale: "Source NAT (SNAT/MASQUERADE) modifies outbound packet source addresses in the nat table's POSTROUTING chain."
+                },
+                {
+                    subtopic: "3.4 OS Hardening (Special Permissions)",
+                    q: "A shared team directory /srv/collab has mode 1777 (drwxrwxrwt). What does the sticky bit (1 / t) enforce inside that directory?",
+                    options: ["Users can only delete or rename files they personally own", "All new files execute with root privileges", "Only root can read files inside the directory", "Subdirectories inherit the group of the parent"],
+                    answer: "Users can only delete or rename files they personally own",
+                    rationale: "The sticky bit prevents users from deleting or renaming another user's files in a world-writable shared directory (like /tmp)."
+                },
+                {
+                    subtopic: "3.4 POSIX ACLs",
+                    q: "How do you grant user 'auditor' read-only access to /var/log/app.log using POSIX ACLs without changing the file's primary owner or group?",
+                    options: ["setfacl -m u:auditor:r /var/log/app.log", "chmod 440 /var/log/app.log", "chown auditor /var/log/app.log", "getfacl -s auditor /var/log/app.log"],
+                    answer: "setfacl -m u:auditor:r /var/log/app.log",
+                    rationale: "setfacl -m modifies Access Control Lists to assign granular per-user or per-group permissions alongside standard POSIX ownership."
+                },
+                {
+                    subtopic: "3.4 SELinux Contexts",
+                    q: "After moving a newly built HTML file from /home/dev/ to /var/www/html/, Apache returns 403 Forbidden under SELinux enforcing mode. Which command restores the default web content label?",
+                    options: ["restorecon -Rv /var/www/html", "setenforce 0", "chmod 777 /var/www/html", "getenforce /var/www/html"],
+                    answer: "restorecon -Rv /var/www/html",
+                    rationale: "Moving a file preserves its original source SELinux context; restorecon resets labels back to policy defaults defined for /var/www/html."
+                },
+                {
+                    subtopic: "3.4 SSH Hardening",
+                    q: "Which pair of directives in /etc/ssh/sshd_config blocks direct root logins and disables password-based authentication in favor of SSH keys?",
+                    options: ["PermitRootLogin no / PasswordAuthentication no", "AllowUsers root / PubkeyAuthentication no", "PermitEmptyPasswords yes / UsePAM no", "ForwardX11 yes / StrictModes no"],
+                    answer: "PermitRootLogin no / PasswordAuthentication no",
+                    rationale: "Disabling direct root SSH login and password authentication forces administrators to use individual accounts with SSH key pairs."
+                },
+                {
+                    subtopic: "3.5 Account Hardening",
+                    q: "Which login shell should be assigned to a dedicated service account (such as 'nginx' or 'postgres') to prevent interactive shell logins?",
+                    options: ["/sbin/nologin", "/bin/bash", "/bin/sh", "/bin/zsh"],
+                    answer: ["/sbin/nologin"][0],
+                    rationale: "/sbin/nologin (or /usr/sbin/nologin) politely refuses interactive login attempts for non-human daemon accounts."
+                },
+                {
+                    subtopic: "3.6 Disk Encryption (LUKS2)",
+                    q: "Which command initializes a new encrypted LUKS2 container on partition /dev/sdb1 before formatting it with ext4?",
+                    options: ["cryptsetup luksFormat /dev/sdb1", "gpg --encrypt /dev/sdb1", "openssl enc -aes256 /dev/sdb1", "mkfs.luks /dev/sdb1"],
+                    answer: "cryptsetup luksFormat /dev/sdb1",
+                    rationale: "cryptsetup luksFormat sets up the LUKS2 header, key slots, and encryption parameters on the target block device."
+                },
+                {
+                    subtopic: "3.6 File Verification (SHA-256)",
+                    q: "Which command computes and verifies a downloaded ISO file against an official SHA256SUMS checksum manifest?",
+                    options: ["sha256sum -c SHA256SUMS", "gpg --verify-only SHA256SUMS", "md5sum -r SHA256SUMS", "openssl dgst -d SHA256SUMS"],
+                    answer: "sha256sum -c SHA256SUMS",
+                    rationale: "sha256sum -c reads checksums and filenames from the manifest and reports OK or FAILED for each file."
+                },
+                {
+                    subtopic: "3.6 VPNs (WireGuard)",
+                    q: "How does WireGuard establish secure peer-to-peer VPN tunnels between Linux hosts?",
+                    options: ["Modern public/private Curve25519 key pairs with minimal kernel codebase", "Legacy PPTP MS-CHAPv2 passwords", "Unencrypted GRE headers with telnet", "Static SNMPv1 community strings"],
+                    answer: "Modern public/private Curve25519 key pairs with minimal kernel codebase",
+                    rationale: "WireGuard uses compact, audited kernel-space cryptography (Noise protocol, Curve25519, ChaCha20-Poly1305) mapped to peer public keys."
+                },
+                {
+                    subtopic: "3.6 Certificates (OpenSSL)",
+                    q: "Which OpenSSL command inspects the expiration dates, issuer, and Subject Alternative Names (SANs) of a local certificate file named server.crt?",
+                    options: ["openssl x509 -in server.crt -text -noout", "openssl genrsa -out server.crt 2048", "openssl dgst -sha256 server.crt", "openssl req -new server.crt"],
+                    answer: "openssl x509 -in server.crt -text -noout",
+                    rationale: "openssl x509 -text -noout decodes and displays human-readable fields of an X.509 certificate without printing the raw PEM block."
+                },
+                {
+                    subtopic: "3.7 Compliance & Integrity (AIDE)",
+                    q: "An administrator runs AIDE (Advanced Intrusion Detection Environment) nightly to detect unauthorized changes to binaries in /usr/sbin. What must be done first when deploying AIDE?",
+                    options: ["Generate and securely store a baseline database with aide --init", "Disable SELinux permanently", "Open TCP port 443 in firewalld", "Run shred on /etc/passwd"],
+                    answer: "Generate and securely store a baseline database with aide --init",
+                    rationale: "AIDE detects tampering by comparing current file hashes/attributes against a known-good initialized baseline database."
+                },
+                {
+                    subtopic: "3.7 Compliance & Hardening (OpenSCAP)",
+                    q: "Which open-source Linux tool automatically scans systems against CIS Benchmarks or DISA STIG profiles and produces compliance remediation reports?",
+                    options: ["OpenSCAP (oscap)", "nmap", "tcpdump", "rsync"],
+                    answer: "OpenSCAP (oscap)",
+                    rationale: "OpenSCAP evaluates Security Content Automation Protocol (SCAP) checklists such as CIS Benchmarks and STIGs to score compliance and generate fixes."
+                }
+            ],
+
+            // =========================================================================
+            // DOMAIN 4.0: AUTOMATION, ORCHESTRATION, AND SCRIPTING (17% Weight — 18 Qs)
+            // =========================================================================
+            d4: [
+                {
+                    subtopic: "4.1 Bash Exit Codes",
+                    q: "Inside a Bash script, you want to verify whether the immediately preceding command succeeded before proceeding. Which special variable holds its numeric exit status?",
+                    options: ["$?", "$#", "$0", "$$"],
+                    answer: "$?",
+                    rationale: "$? returns the exit status of the most recently executed foreground command (0 indicates success; non-zero indicates an error)."
+                },
+                {
+                    subtopic: "4.1 Bash Redirection",
+                    q: "What does appending '>/dev/null 2>&1' to the end of a cron command accomplish?",
+                    options: ["Discards both standard output (stdout) and standard error (stderr)", "Logs stdout to /var/log/null and emails stderr", "Duplicates stdout into stderr", "Runs the command in the background"],
+                    answer: "Discards both standard output (stdout) and standard error (stderr)",
+                    rationale: ">/dev/null redirects stdout (fd 1) to /dev/null, and 2>&1 redirects stderr (fd 2) to the same destination as stdout."
+                },
+                {
+                    subtopic: "4.1 Bash Shebang & Execution",
+                    q: "Why should a portable Bash script typically start with '#!/usr/bin/env bash' on line 1?",
+                    options: ["It locates the bash interpreter dynamically via the user's PATH", "It automatically grants chmod +x permissions", "It encrypts the script body at rest", "It forces the script to execute as root"],
+                    answer: "It locates the bash interpreter dynamically via the user's PATH",
+                    rationale: "Using /usr/bin/env bash ensures portability across Linux/Unix distributions where bash might reside in /bin or /usr/local/bin."
+                },
+                {
+                    subtopic: "4.1 Bash Conditionals",
+                    q: "In a Bash if-statement, which test operator checks whether /etc/app/config.yaml exists and is a regular file?",
+                    options: ["[ -f /etc/app/config.yaml ]", "[ -d /etc/app/config.yaml ]", "[ -z /etc/app/config.yaml ]", "[ -eq /etc/app/config.yaml ]"],
+                    answer: "[ -f /etc/app/config.yaml ]",
+                    rationale: "-f tests for an existing regular file, -d tests for a directory, and -z checks for an empty string."
+                },
+                {
+                    subtopic: "4.1 Bash Loops",
+                    q: "Which Bash loop iterates safely over all positional arguments passed to a script while preserving spaces inside quoted arguments?",
+                    options: ["for arg in \"$@\"; do echo \"$arg\"; done", "for arg in $*; do echo $arg; done", "while $1; do echo $?; done", "if [ $# ]; then echo all; fi"],
+                    answer: "for arg in \"$@\"; do echo \"$arg\"; done",
+                    rationale: "Quoting \"$@\" expands each positional parameter as its own separate word without splitting arguments containing spaces."
+                },
+                {
+                    subtopic: "4.1 Bash Numeric Comparison",
+                    q: "Which operator compares two integers in POSIX/Bash '[ ... ]' syntax to test if $count is greater than 10?",
+                    options: ["[ \"$count\" -gt 10 ]", "[ \"$count\" > 10 ]", "[ \"$count\" -lt 10 ]", "[ \"$count\" == 10 ]"],
+                    answer: "[ \"$count\" -gt 10 ]",
+                    rationale: "-gt performs numeric greater-than comparison, whereas unescaped '>' inside [ ] acts as output redirection."
+                },
+                {
+                    subtopic: "4.2 Python Basics",
+                    q: "A Python automation script reads a JSON API response from a file using the built-in 'json' module. Which function parses JSON text from an open file object?",
+                    options: ["json.load(f)", "json.dumps(f)", "os.listdir(f)", "re.match(f)"],
+                    answer: "json.load(f)",
+                    rationale: "json.load() deserializes JSON from a file-like object into native Python dicts/lists (while json.loads() parses a JSON string)."
+                },
+                {
+                    subtopic: "4.2 Python Subprocess",
+                    q: "Which standard Python module is recommended for running external Linux commands safely and capturing their return codes and output?",
+                    options: ["subprocess", "telnetlib", "pickle", "ftplib"],
+                    answer: "subprocess",
+                    rationale: "The subprocess module (e.g., subprocess.run([...], check=True)) provides secure command execution without shell injection pitfalls."
+                },
+                {
+                    subtopic: "4.3 Ansible Basics",
+                    q: "What key operational characteristic makes Ansible agentless when managing hundreds of Linux servers?",
+                    options: ["It connects over standard SSH using Python without installing persistent daemons on managed nodes", "It requires compiling custom C agents on every host", "It uses proprietary UDP broadcast packets", "It only runs on Windows Domain Controllers"],
+                    answer: "It connects over standard SSH using Python without installing persistent daemons on managed nodes",
+                    rationale: "Ansible uses SSH (push model) and YAML playbooks to configure managed Linux hosts with zero persistent agent installation."
+                },
+                {
+                    subtopic: "4.3 Configuration Management (Idempotency)",
+                    q: "In Ansible and Puppet, what does 'idempotency' guarantee when a playbook or manifest is executed twice in a row?",
+                    options: ["Running it again produces the same desired system state without unnecessary duplicate changes", "The server reboots after every single task", "Existing config files are always deleted and recreated", "Playbooks can only run once per year"],
+                    answer: "Running it again produces the same desired system state without unnecessary duplicate changes",
+                    rationale: "Idempotent operations check current state first and apply changes only when drift from the desired state is detected."
+                },
+                {
+                    subtopic: "4.3 Infrastructure as Code (Terraform)",
+                    q: "Before applying Terraform changes to production cloud infrastructure, which command previews exactly what resources will be created, modified, or destroyed?",
+                    options: ["terraform plan", "terraform init", "terraform destroy", "terraform fmt"],
+                    answer: "terraform plan",
+                    rationale: "terraform plan compares the declarative HCL configuration against current state and displays an execution preview without modifying infrastructure."
+                },
+                {
+                    subtopic: "4.3 Puppet Architecture",
+                    q: "How does Puppet typically manage configuration drift across a fleet of Linux servers compared to Ansible's default push model?",
+                    options: ["A Puppet agent periodically pulls declarative catalogs from a central Puppet server", "Administrators SSH manually into each host daily", "Puppet only runs during kernel compilation", "Puppet stores catalogs exclusively in /etc/hosts"],
+                    answer: "A Puppet agent periodically pulls declarative catalogs from a central Puppet server",
+                    rationale: "Puppet classically uses an agent-based pull model where nodes periodically fetch and enforce their compiled catalog from the server."
+                },
+                {
+                    subtopic: "4.4 Git Version Control",
+                    q: "You are working on branch 'main' and want to create and switch directly to a new feature branch named 'fix-nginx-tls'. Which command accomplishes this?",
+                    options: ["git checkout -b fix-nginx-tls", "git commit -m fix-nginx-tls", "git tag fix-nginx-tls", "git clone fix-nginx-tls"],
+                    answer: "git checkout -b fix-nginx-tls",
+                    rationale: "git checkout -b (or git switch -c) creates a new branch at HEAD and switches to it in one step."
+                },
+                {
+                    subtopic: "4.4 Git Staging & Status",
+                    q: "Which Git command stages modified files so they are included in the very next commit?",
+                    options: ["git add <file>", "git push origin main", "git pull --rebase", "git log --oneline"],
+                    answer: "git add <file>",
+                    rationale: "git add moves changes from the working directory into the Git staging area (index) in preparation for git commit."
+                },
+                {
+                    subtopic: "4.4 Git Merge & Conflict",
+                    q: "When merging a feature branch into main, Git reports a merge conflict in nginx.conf. What must the administrator do next to finish the merge cleanly?",
+                    options: ["Manually resolve the conflict markers in the file, stage it with git add, and commit", "Run git push --force immediately", "Delete the .git directory", "Reboot the workstation"],
+                    answer: "Manually resolve the conflict markers in the file, stage it with git add, and commit",
+                    rationale: "Git inserts <<<<<<< / ======= / >>>>>>> markers; once you reconcile the desired content, git add and git commit complete the merge."
+                },
+                {
+                    subtopic: "4.4 Git Tagging",
+                    q: "Which Git command creates an annotated release tag 'v2.4.0' with a descriptive message pointing to the current commit?",
+                    options: ["git tag -a v2.4.0 -m \"Release 2.4.0\"", "git branch v2.4.0", "git stash v2.4.0", "git rebase v2.4.0"],
+                    answer: "git tag -a v2.4.0 -m \"Release 2.4.0\"",
+                    rationale: "Annotated tags (-a) store tagger metadata, date, and release message, making them ideal for production versioning."
+                },
+                {
+                    subtopic: "4.5 CI/CD Pipelines",
+                    q: "In a CI/CD pipeline for a containerized Linux microservice, what is the primary goal of running automated linting, unit tests, and vulnerability scans on every pull request?",
+                    options: ["Detect defects and security flaws early before code is merged or deployed", "Eliminate the need for version control", "Bypass all peer code reviews", "Increase server memory consumption"],
+                    answer: "Detect defects and security flaws early before code is merged or deployed",
+                    rationale: "Automated CI gates catch syntax errors, failing tests, and vulnerable dependencies early in the development lifecycle ('shift left')."
+                },
+                {
+                    subtopic: "4.6 Responsible AI Code Review",
+                    q: "A junior admin uses an AI assistant to generate a Bash cleanup script containing 'rm -rf $TARGET_DIR/*' to run via root cron. What is the most critical review practice before deploying it?",
+                    options: ["Validate edge cases (such as unset/empty variables) and test in a non-production sandbox", "Run it directly on production to save time", "Disable shellcheck warnings so the pipeline passes", "Hardcode root passwords inside the prompt"],
+                    answer: "Validate edge cases (such as unset/empty variables) and test in a non-production sandbox",
+                    rationale: "AI-generated scripts must always be human-reviewed for dangerous edge cases (if $TARGET_DIR is empty, 'rm -rf /*' wipes root) and validated in staging."
+                }
+            ],
+
+            // =========================================================================
+            // DOMAIN 5.0: TROUBLESHOOTING (22% Weight — 18 Questions)
+            // =========================================================================
+            d5: [
+                {
+                    subtopic: "5.1 Troubleshooting Methodology",
+                    q: "After restarting a misbehaving web service and confirming customers can log in again, what is the final step in the CompTIA systematic troubleshooting methodology?",
+                    options: ["Document findings, actions, and outcomes", "Immediately reboot the hypervisor", "Form a new theory of probable cause", "Disable monitoring alerts permanently"],
+                    answer: "Document findings, actions, and outcomes",
+                    rationale: "Always finish by documenting the root cause, resolution steps, and preventive actions so the team can reference it later."
+                },
+                {
+                    subtopic: "5.2 Boot & GRUB Recovery",
+                    q: "A server drops to the 'grub rescue>' prompt after a disk change because it cannot locate /boot/grub. After finding the Linux partition with 'ls', what is the key step before loading the kernel?",
+                    options: ["Set the 'root' and 'prefix' variables and insmod normal", "Format the partition with mkfs.ext4", "Run useradd root", "Start sshd inside GRUB"],
+                    answer: "Set the 'root' and 'prefix' variables and insmod normal",
+                    rationale: "Setting root=(hdX,gptY) and prefix=(hdX,gptY)/boot/grub lets GRUB load normal.mod and boot the system so you can permanently repair GRUB."
+                },
+                {
+                    subtopic: "5.2 /etc/fstab Boot Failure",
+                    q: "Following an /etc/fstab edit, a server boots into emergency mode with a read-only root filesystem. How should you remount root read-write so you can fix /etc/fstab?",
+                    options: ["mount -o remount,rw /", "fsck -f /etc/fstab", "chmod 777 /etc/fstab", "lvcreate -rw /"],
+                    answer: "mount -o remount,rw /",
+                    rationale: "In emergency mode the root filesystem is mounted read-only; mount -o remount,rw / enables editing /etc/fstab."
+                },
+                {
+                    subtopic: "5.3 Failed systemd Services",
+                    q: "A newly installed service fails to start with 'status=203/EXEC'. Which is the most common root cause to inspect first?",
+                    options: ["Missing executable, wrong ExecStart path, or missing execute permission", "DNS server is unreachable", "RAM utilization is at 50%", "SSH root login is disabled"],
+                    answer: "Missing executable, wrong ExecStart path, or missing execute permission",
+                    rationale: "systemd exit code 203/EXEC indicates the service binary specified in ExecStart could not be found or executed."
+                },
+                {
+                    subtopic: "5.3 systemd Previous Boot Logs",
+                    q: "A production database server crashed and automatically rebooted 10 minutes ago. Which journalctl command displays kernel and service errors from the previous boot session?",
+                    options: ["journalctl -b -1 -p err", "journalctl -f", "journalctl --vacuum-time=1d", "dmesg --clear"],
+                    answer: "journalctl -b -1 -p err",
+                    rationale: "-b -1 targets the immediately preceding boot session, and -p err filters to error severity and higher."
+                },
+                {
+                    subtopic: "5.4 Full Filesystems & Inodes",
+                    q: "An application reports 'No space left on device' when creating tiny temp files, yet 'df -h' shows /var is only 40% full. Which command should you run next to confirm the likely cause?",
+                    options: ["df -i (check inode exhaustion)", "free -h", "uptime", "ip link show"],
+                    answer: "df -i (check inode exhaustion)",
+                    rationale: "Millions of tiny files can exhaust 100% of available inodes even while plenty of disk block space remains free."
+                },
+                {
+                    subtopic: "5.4 Deleted Open Files",
+                    q: "You deleted a 40 GB rotated log file in /var/log, but 'df -h' still shows the disk 100% full. Why hasn't the space been freed?",
+                    options: ["A running process still holds an open file descriptor to the deleted log", "rm only works after a reboot", "ext4 never reclaims deleted log space", "Swap memory is full"],
+                    answer: "A running process still holds an open file descriptor to the deleted log",
+                    rationale: "The kernel only frees blocks once all open file handles close; run lsof +L1 to find the process and reload/restart it."
+                },
+                {
+                    subtopic: "5.4 Disk Space Diagnosis",
+                    q: "Which command shows a sorted, human-readable summary of top-level directory sizes inside /var so you can quickly pinpoint which folder is consuming disk space?",
+                    options: ["du -sh /var/* | sort -h", "df -i /var", "lsblk -f", "fdisk -l"],
+                    answer: "du -sh /var/* | sort -h",
+                    rationale: "du -sh summarizes each subdirectory's disk usage, and sort -h orders them cleanly from smallest to largest."
+                },
+                {
+                    subtopic: "5.5 Permission & SELinux Denials",
+                    q: "An administrator configures nginx to listen on non-standard port 8088, but SELinux enforcing mode blocks binding even though firewalld allows it. Which command inspects SELinux port labels?",
+                    options: ["semanage port -l | grep http", "chmod 755 /etc/nginx", "systemctl status firewalld", "getfacl /etc/nginx"],
+                    answer: "semanage port -l | grep http",
+                    rationale: "SELinux restricts which ports http_port_t daemons can bind to; semanage port -l lists allowed ports and semanage port -a adds new ones."
+                },
+                {
+                    subtopic: "5.5 Investigating AVC Denials",
+                    q: "A custom web app fails silently under SELinux. Which command checks recent SELinux Access Vector Cache (AVC) denial messages?",
+                    options: ["ausearch -m avc -ts recent", "ls -ld /", "ss -s", "crontab -l"],
+                    answer: "ausearch -m avc -ts recent",
+                    rationale: "ausearch -m avc -ts recent filters the audit log for recent SELinux AVC denial records, showing the exact source/target contexts."
+                },
+                {
+                    subtopic: "5.5 File Permission Errors",
+                    q: "A non-root user can read a script /opt/tools/run.sh (mode 644), but gets 'Permission denied' when running './run.sh'. What is missing?",
+                    options: ["Execute (x) permission on the file", "Sticky bit on /opt", "Write permission on /etc", "A symbolic link in /bin"],
+                    answer: "Execute (x) permission on the file",
+                    rationale: "Mode 644 lacks the execute bit; adding chmod +x (or running bash /opt/tools/run.sh) resolves the error."
+                },
+                {
+                    subtopic: "5.6 Network Routing Issues",
+                    q: "A server can ping other hosts on its local 10.0.1.0/24 subnet but cannot reach any external IP such as 1.1.1.1. Which command displays the routing table to check for a missing default gateway?",
+                    options: ["ip route show", "cat /etc/hostname", "lsmod", "uname -a"],
+                    answer: "ip route show",
+                    rationale: "ip route show reveals whether a 'default via <gateway>' route is present and points to the correct interface."
+                },
+                {
+                    subtopic: "5.6 DNS Resolution Failures",
+                    q: "You can ping 8.8.8.8 successfully from a Linux host, but 'ping example.com' returns 'Temporary failure in name resolution'. Which file should you inspect first?",
+                    options: ["/etc/resolv.conf", "/etc/fstab", "/etc/shadow", "/etc/crontab"],
+                    answer: "/etc/resolv.conf",
+                    rationale: "/etc/resolv.conf lists the DNS nameserver IP addresses used by the resolver library when IP connectivity works but hostname lookup fails."
+                },
+                {
+                    subtopic: "5.6 Port Connectivity Issues",
+                    q: "A backend API listens on 127.0.0.1:5000, so remote web servers receive 'Connection refused' even though the firewall permits port 5000. What must change?",
+                    options: ["Bind the service to 0.0.0.0:5000 (or the server's LAN IP) instead of loopback", "Disable DNS resolution", "Increase inode limits", "Add the user to the wheel group"],
+                    answer: "Bind the service to 0.0.0.0:5000 (or the server's LAN IP) instead of loopback",
+                    rationale: "Services bound strictly to 127.0.0.1 only accept local loopback traffic; binding to 0.0.0.0 or a routable interface IP allows remote clients."
+                },
+                {
+                    subtopic: "5.7 CPU & Load Average Diagnostics",
+                    q: "A 2-vCPU web server shows a 1-minute load average of 8.40 in 'uptime', while users experience slow page loads. What does this load average indicate?",
+                    options: ["The system is heavily oversubscribed with far more runnable/waiting tasks than CPU cores", "The system is mostly idle", "Disk encryption is disabled", "Swap is 100% free"],
+                    answer: "The system is heavily oversubscribed with far more runnable/waiting tasks than CPU cores",
+                    rationale: "A load average of 8.40 on a 2-core system means roughly 4x more processes are competing for CPU or uninterruptible I/O than cores can handle."
+                },
+                {
+                    subtopic: "5.7 Memory & OOM Killer",
+                    q: "A Java application suddenly vanished without writing an application crash log. Which command checks whether the Linux kernel's Out-of-Memory (OOM) killer terminated it?",
+                    options: ["dmesg -T | grep -i -E 'oom|killed process'", "df -h", "ip addr", "crontab -l"],
+                    answer: "dmesg -T | grep -i -E 'oom|killed process'",
+                    rationale: "When memory and swap are exhausted, the kernel logs 'Out of memory: Killed process <PID>' in the kernel ring buffer (dmesg / journalctl -k)."
+                },
+                {
+                    subtopic: "5.7 Disk I/O Bottlenecks",
+                    q: "A database server shows high '%wa' (iowait) in top despite low user CPU usage. Which command from the sysstat package displays per-device disk read/write utilization and latency?",
+                    options: ["iostat -xz 1", "free -m", "dig +trace", "hostnamectl"],
+                    answer: "iostat -xz 1",
+                    rationale: "iostat -xz 1 reports extended per-disk queue depth, throughput, await latency, and %util every second to diagnose I/O bottlenecks."
+                },
+                {
+                    subtopic: "5.7 Network Service Timeout vs Refused",
+                    q: "When testing TCP port 443 on a remote server, curl immediately returns 'Connection refused' rather than timing out. What does that usually indicate?",
+                    options: ["The host is reachable, but no daemon is listening on port 443 (or a firewall sends TCP RST)", "The remote server is powered off", "Local DNS is completely broken", "The default gateway is missing"],
+                    answer: "The host is reachable, but no daemon is listening on port 443 (or a firewall sends TCP RST)",
+                    rationale: "A fast 'Connection refused' indicates a TCP RST response came back—meaning packets reached the destination host, unlike a silent drop/timeout."
+                }
+            ]
+        };
+
+        /**
+         * ============================================================================
+         * STATE & 30-DAY ROLLING HISTORY (localStorage)
+         * ============================================================================
+         */
+        const HISTORY_STORAGE_KEY = 'comptia_linuxplus_xk0006_30d_v1';
+        const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+        let selectedDomainQuizLength = 10; // 10 or 18
+
+        let state = {
+            modeId: null,         // 'd1'..'d5' or 'mixed'
+            modeLabel: '',
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            answeredCurrent: false,
+            userAnswers: [],
+            startTime: null
+        };
+
+        const screens = {
+            home: document.getElementById('screen-home'),
+            quiz: document.getElementById('screen-quiz'),
+            results: document.getElementById('screen-results'),
+            history: document.getElementById('screen-history')
+        };
+
+        /**
+         * Fisher-Yates Array Shuffle
+         */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * Safely escape HTML characters
+         */
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /**
+         * Convert percentage to CompTIA Linux+ (XK0-006) Scaled Score (100-900, 720 passing)
+         */
+        function calculateScaledScore(correct, total) {
+            if (!total) return 100;
+            const ratio = Math.max(0, Math.min(1, correct / total));
+            return Math.round(100 + ratio * 800);
+        }
+
+        /**
+         * Load 30-Day History and auto-prune entries older than 30 days
+         */
+        function loadThirtyDayHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+
+                const cutoff = Date.now() - THIRTY_DAYS_MS;
+                const validEntries = parsed.filter(item => item && typeof item.timestamp === 'number' && item.timestamp >= cutoff);
+
+                if (validEntries.length !== parsed.length) {
+                    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(validEntries));
+                }
+                return validEntries;
+            } catch (e) {
+                console.warn('History read error:', e);
+                return [];
+            }
+        }
+
+        /**
+         * Save a new test result to the 30-day rolling history
+         */
+        function saveTestResult(entry) {
+            try {
+                const current = loadThirtyDayHistory();
+                current.unshift(entry);
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(current));
+            } catch (e) {
+                console.warn('History write error:', e);
+            }
+        }
+
+        /**
+         * Clear all saved scores and history
+         */
+        function clearAllHistory() {
+            try {
+                localStorage.removeItem(HISTORY_STORAGE_KEY);
+            } catch (e) {}
+            renderHomeScreen();
+            if (!screens.history.classList.contains('hidden')) {
+                renderHistoryScreen();
+            }
+        }
+
+        /**
+         * Screen navigation helper
+         */
+        function showScreen(name) {
+            Object.values(screens).forEach(el => el.classList.add('hidden'));
+            screens[name].classList.remove('hidden');
+            screens[name].classList.remove('fade-in');
+            void screens[name].offsetWidth;
+            screens[name].classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggle Single-Domain Quiz Length (10 Qs or All 18 Qs)
+         */
+        function setDomainQuizLength(len) {
+            selectedDomainQuizLength = len;
+            const btn10 = document.getElementById('len-btn-10');
+            const btn18 = document.getElementById('len-btn-18');
+
+            if (len === 10) {
+                btn10.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
+                btn18.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
+            } else {
+                btn18.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
+                btn10.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
+            }
+        }
+
+        /**
+         * Render Home Screen & Domain Cards
+         */
+        function renderHomeScreen() {
+            const history = loadThirtyDayHistory();
+
+            document.getElementById('history-count-badge').textContent = history.length;
+            document.getElementById('home-stat-count').textContent = history.length;
+
+            if (history.length > 0) {
+                const avgPct = Math.round(history.reduce((acc, h) => acc + h.pct, 0) / history.length);
+                const avgScale = Math.round(history.reduce((acc, h) => acc + h.scaledScore, 0) / history.length);
+                document.getElementById('home-stat-avg').textContent = `${avgPct}%`;
+                document.getElementById('home-stat-scale').textContent = `${avgScale}`;
+            } else {
+                document.getElementById('home-stat-avg').textContent = '—';
+                document.getElementById('home-stat-scale').textContent = '—';
+            }
+
+            const container = document.getElementById('domain-cards-container');
+            container.innerHTML = '';
+
+            // 1) Weighted Practice Exam Card (20 Qs scaled to XK0-006 weights: 23%/20%/18%/17%/22%)
+            const mixedHistory = history.filter(h => h.modeId === 'mixed');
+            const mixedBest = mixedHistory.length > 0 ? Math.max(...mixedHistory.map(h => h.pct)) : null;
+
+            const mixedCard = document.createElement('button');
+            mixedCard.type = 'button';
+            mixedCard.onclick = () => startQuiz('mixed');
+            mixedCard.className = 'w-full text-left group bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-2xl p-3.5 sm:p-4 transition-all shadow-md shadow-indigo-200/80 flex items-center justify-between gap-3';
+            mixedCard.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 font-extrabold text-xs tracking-tight mt-0.5">
+                        MIX
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <h2 class="text-sm sm:text-base font-extrabold">Weighted Practice Exam (20 Qs)</h2>
+                            ${mixedBest !== null ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">Best: ${mixedBest}%</span>` : ''}
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-indigo-100 mt-0.5">Draws across all 90 questions matching XK0-006 weights.</p>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-white/80 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            `;
+            container.appendChild(mixedCard);
+
+            // 2) Five Individual XK0-006 Domain Cards
+            DOMAINS.forEach(dom => {
+                const domAttempts = history.filter(h => h.modeId === dom.id);
+                const domBest = domAttempts.length > 0
+                    ? Math.max(...domAttempts.map(item => item.pct))
+                    : null;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => startQuiz(dom.id);
+                card.className = `w-full text-left group bg-white hover:bg-slate-50/90 border-2 border-slate-200/90 ${dom.borderHover} rounded-2xl p-3.5 transition-all shadow-2xs hover:shadow-md flex items-center justify-between gap-3`;
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl ${dom.badgeClass} flex flex-col items-center justify-center shrink-0 font-extrabold leading-none mt-0.5">
+                            <span class="text-xs">${dom.code}</span>
+                            <span class="text-[9px] font-bold opacity-80 mt-0.5">${dom.weight}%</span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHTML(dom.title)}</h3>
+                                ${domBest !== null
+                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Best: ${domBest}%</span>`
+                                    : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-400">18 Qs</span>`
+                                }
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHTML(dom.desc)}</p>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-700 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Start Quiz (Single Domain or Weighted 20-Question Mixed Exam)
+         */
+        function startQuiz(modeId) {
+            let selectedQuestions = [];
+            let modeLabel = '';
+
+            if (modeId === 'mixed') {
+                // Weighted 20 questions matching XK0-006 domain percentages:
+                // D1 (23% -> 5), D2 (20% -> 4), D3 (18% -> 4), D4 (17% -> 3), D5 (22% -> 4) = 20 Qs
+                const weights = { d1: 5, d2: 4, d3: 4, d4: 3, d5: 4 };
+                Object.entries(weights).forEach(([domKey, count]) => {
+                    const domObj = DOMAINS.find(d => d.id === domKey);
+                    const picked = shuffleArray(QUESTION_BANK[domKey]).slice(0, count).map(q => ({
+                        ...q,
+                        domainLabel: domObj.shortTitle
+                    }));
+                    selectedQuestions.push(...picked);
+                });
+                selectedQuestions = shuffleArray(selectedQuestions);
+                modeLabel = 'Weighted Exam (20 Qs)';
+            } else {
+                const domObj = DOMAINS.find(d => d.id === modeId);
+                if (!domObj) return;
+                const count = Math.min(selectedDomainQuizLength, QUESTION_BANK[modeId].length);
+                selectedQuestions = shuffleArray(QUESTION_BANK[modeId]).slice(0, count).map(q => ({
+                    ...q,
+                    domainLabel: domObj.shortTitle
+                }));
+                modeLabel = `${domObj.shortTitle} (${count} Qs)`;
+            }
+
+            const prepared = selectedQuestions.map(q => ({
+                ...q,
+                shuffledOptions: shuffleArray(q.options)
+            }));
+
+            state = {
+                modeId,
+                modeLabel,
+                questions: prepared,
+                currentIndex: 0,
+                score: 0,
+                answeredCurrent: false,
+                userAnswers: [],
+                startTime: Date.now()
+            };
+
+            document.getElementById('quiz-domain-badge').textContent = modeLabel;
+            showScreen('quiz');
+            renderCurrentQuestion();
+        }
+
+        /**
+         * Render Current Quiz Question
+         */
+        function renderCurrentQuestion() {
+            state.answeredCurrent = false;
+            const qObj = state.questions[state.currentIndex];
+            const total = state.questions.length;
+            const num = state.currentIndex + 1;
+
+            document.getElementById('quiz-counter').textContent = `Question ${num} of ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${(num / total) * 100}%`;
+            document.getElementById('live-score-pill').textContent = `Score: ${state.score}`;
+
+            const subtopicLabel = state.modeId === 'mixed'
+                ? `${qObj.domainLabel} • ${qObj.subtopic}`
+                : qObj.subtopic;
+            document.getElementById('question-subtopic').textContent = subtopicLabel;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            document.getElementById('explanation-box').classList.add('hidden');
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.classList.add('hidden');
+            document.getElementById('btn-next-label').textContent =
+                num === total ? 'See Results' : 'Next Question';
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            qObj.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.option = optText;
+                btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 flex items-center gap-3 group focus:outline-none';
+
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-800 flex-1 leading-snug">
+                        ${escapeHTML(optText)}
+                    </span>
+                    <span class="option-status-icon shrink-0 hidden"></span>
+                `;
+
+                btn.addEventListener('click', () => handleAnswerSelect(optText));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Handle User Selection with Instant Visual Feedback & Explanation
+         */
+        function handleAnswerSelect(selectedOption) {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+
+            const qObj = state.questions[state.currentIndex];
+            const isCorrect = selectedOption === qObj.answer;
+            if (isCorrect) state.score += 1;
+
+            document.getElementById('live-score-pill').textContent = `Score: ${state.score}`;
+
+            state.userAnswers.push({
+                q: qObj.q,
+                subtopic: qObj.subtopic,
+                domainLabel: qObj.domainLabel,
+                selected: selectedOption,
+                correct: qObj.answer,
+                isCorrect,
+                rationale: qObj.rationale
+            });
+
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                const val = btn.dataset.option;
+                const badge = btn.querySelector('.option-letter');
+                const icon = btn.querySelector('.option-status-icon');
+
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40', 'border-slate-200');
+
+                if (val === qObj.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/90');
+                    badge.className = 'option-letter w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                    icon.classList.remove('hidden');
+                    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+                } else if (val === selectedOption && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50/90');
+                    badge.className = 'option-letter w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                    icon.classList.remove('hidden');
+                    icon.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                } else {
+                    btn.classList.add('border-slate-200', 'opacity-50');
+                }
+            });
+
+            const expBox = document.getElementById('explanation-box');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                expTitle.className = 'flex items-center gap-1.5 font-extrabold text-emerald-800 mb-1';
+                expTitle.innerHTML = `<span>✓ Correct!</span>`;
+            } else {
+                expBox.classList.add('bg-rose-50', 'border-rose-200');
+                expTitle.className = 'flex items-center gap-1.5 font-extrabold text-rose-800 mb-1';
+                expTitle.innerHTML = `<span>✗ Incorrect — Correct Answer: ${escapeHTML(qObj.answer)}</span>`;
+            }
+            expText.textContent = qObj.rationale;
+
+            document.getElementById('btn-next-question').classList.remove('hidden');
+        }
+
+        /**
+         * Advance to Next Question or Results
+         */
+        function handleNextStep() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex += 1;
+                renderCurrentQuestion();
+            } else {
+                completeQuiz();
+            }
+        }
+
+        /**
+         * Save Score & Render Post-Exam Results + Review Accordion
+         */
+        function completeQuiz() {
+            const total = state.questions.length;
+            const pct = Math.round((state.score / total) * 100);
+            const scaledScore = calculateScaledScore(state.score, total);
+            // CompTIA Linux+ XK0-006 passing score: 720 / 900 (~80% scaled target)
+            const passed = scaledScore >= 720 || pct >= 80;
+            const durationSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+
+            saveTestResult({
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                timestamp: Date.now(),
+                modeId: state.modeId,
+                modeLabel: state.modeLabel,
+                score: state.score,
+                total,
+                pct,
+                scaledScore,
+                passed,
+                durationSec
+            });
+
+            renderHomeScreen();
+
+            document.getElementById('result-domain-label').textContent = state.modeLabel;
+            document.getElementById('result-score').textContent = state.score;
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-scaled').textContent = scaledScore;
+
+            const statusPill = document.getElementById('result-status-pill');
+            const banner = document.getElementById('score-banner');
+            const feedback = document.getElementById('result-feedback');
+
+            if (passed) {
+                banner.className = 'rounded-3xl p-5 sm:p-6 text-center text-white bg-gradient-to-br from-emerald-700 to-teal-700 shadow-lg mb-5';
+                statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30 mb-2';
+                statusPill.textContent = `PASS (${pct}% • 720+ Target)`;
+                feedback.textContent = 'Solid Linux+ readiness! Your score has been saved to your 30-day history.';
+            } else {
+                banner.className = 'rounded-3xl p-5 sm:p-6 text-center text-white bg-gradient-to-br from-slate-900 to-indigo-900 shadow-lg mb-5';
+                statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/25 text-amber-200 border border-amber-400/30 mb-2';
+                statusPill.textContent = `STUDY (${pct}% • Below 720 Target)`;
+                feedback.textContent = 'Review the explanations below and retake this domain to build above the 720/900 passing score.';
+            }
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            state.userAnswers.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = `rounded-2xl border ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} overflow-hidden`;
+
+                card.innerHTML = `
+                    <button type="button" class="w-full text-left p-3.5 flex items-start justify-between gap-2.5 focus:outline-none" onclick="toggleAccordion(this)">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-full ${item.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                                ${idx + 1}
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800 leading-snug">${escapeHTML(item.q)}</p>
+                                <p class="text-[11px] mt-1 font-semibold ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                    ${item.isCorrect ? `✓ ${escapeHTML(item.selected)}` : `✗ Your answer: ${escapeHTML(item.selected)}`}
+                                </p>
+                            </div>
+                        </div>
+                        <svg class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 mt-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="accordion-body hidden px-4 pb-3.5 pt-2 border-t border-slate-200/60 bg-white text-xs space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${escapeHTML(item.domainLabel)} • ${escapeHTML(item.subtopic)}</div>
+                        ${!item.isCorrect ? `<p class="text-emerald-700 font-bold">Correct Answer: ${escapeHTML(item.correct)}</p>` : ''}
+                        <p class="text-slate-600 leading-relaxed">${escapeHTML(item.rationale)}</p>
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            showScreen('results');
+        }
+
+        /**
+         * Render 30-Day Rolling Score History Screen
+         */
+        function renderHistoryScreen() {
+            const history = loadThirtyDayHistory();
+
+            document.getElementById('hist-total-attempts').textContent = history.length;
+
+            if (history.length > 0) {
+                const avgPct = Math.round(history.reduce((s, h) => s + h.pct, 0) / history.length);
+                const passCount = history.filter(h => h.passed).length;
+                const passRate = Math.round((passCount / history.length) * 100);
+
+                document.getElementById('hist-avg-pct').textContent = `${avgPct}%`;
+                document.getElementById('hist-pass-rate').textContent = `${passRate}%`;
+            } else {
+                document.getElementById('hist-avg-pct').textContent = '—';
+                document.getElementById('hist-pass-rate').textContent = '—';
+            }
+
+            // Domain Breakdown Bars
+            const breakdownContainer = document.getElementById('hist-domain-breakdown');
+            breakdownContainer.innerHTML = '';
+
+            const allCategories = [
+                { id: 'mixed', label: 'Weighted Practice Exam' },
+                ...DOMAINS.map(d => ({ id: d.id, label: d.shortTitle }))
+            ];
+
+            allCategories.forEach(cat => {
+                const entries = history.filter(h => h.modeId === cat.id);
+                const avg = entries.length > 0
+                    ? Math.round(entries.reduce((s, e) => s + e.pct, 0) / entries.length)
+                    : 0;
+
+                const row = document.createElement('div');
+                row.className = 'text-xs';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-700">${escapeHTML(cat.label)}</span>
+                        <span class="font-semibold text-slate-500 tabular-nums">
+                            ${entries.length > 0 ? `${avg}% (${entries.length} ${entries.length === 1 ? 'test' : 'tests'})` : 'No attempts'}
+                        </span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                        <div class="h-full ${avg >= 80 ? 'bg-emerald-500' : avg >= 65 ? 'bg-indigo-500' : 'bg-amber-500'} rounded-full transition-all" style="width: ${entries.length > 0 ? avg : 0}%;"></div>
+                    </div>
+                `;
+                breakdownContainer.appendChild(row);
+            });
+
+            // Chronological Attempt Log
+            const logList = document.getElementById('hist-log-list');
+            logList.innerHTML = '';
+
+            if (history.length === 0) {
+                logList.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-slate-200 text-xs text-slate-400">
+                        No tests recorded in the last 30 days. Complete any domain quiz to begin tracking your scores!
+                    </div>
+                `;
+                return;
+            }
+
+            history.forEach(item => {
+                const dateObj = new Date(item.timestamp);
+                const formattedDate = dateObj.toLocaleDateString(undefined, {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-2xl border border-slate-200/90 bg-white flex items-center justify-between gap-3';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(item.modeLabel)}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">${formattedDate}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="text-right">
+                            <div class="text-xs font-extrabold text-slate-800 tabular-nums">${item.score}/${item.total} (${item.pct}%)</div>
+                            <div class="text-[10px] font-bold text-slate-500 tabular-nums">Scale: ${item.scaledScore}/900</div>
+                        </div>
+                        <span class="px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase ${item.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${item.passed ? 'PASS' : 'STUDY'}
+                        </span>
+                    </div>
+                `;
+                logList.appendChild(row);
+            });
+        }
+
+        /**
+         * Toggle Review Accordion Item
+         */
+        function toggleAccordion(btn) {
+            const body = btn.nextElementSibling;
+            const chev = btn.querySelector('.accordion-chevron');
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !isHidden);
+            chev.classList.toggle('rotate-180', isHidden);
+        }
+
+        /**
+         * Custom Confirmation Modal (No browser alert/confirm)
+         */
+        function openConfirmModal({ title, message, confirmText, onConfirm }) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm');
+            const cancelBtn = document.getElementById('modal-cancel');
+            confirmBtn.textContent = confirmText || 'Confirm';
+
+            modal.classList.remove('hidden');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                confirmBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            confirmBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        /**
+         * Initialize Event Listeners
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomeScreen();
+
+            // Top-right 30d History button
+            document.getElementById('btn-open-history').addEventListener('click', () => {
+                renderHistoryScreen();
+                showScreen('history');
+            });
+
+            // Top-right Reset button
+            document.getElementById('btn-reset-scores').addEventListener('click', () => {
+                openConfirmModal({
+                    title: 'Reset All Test Scores?',
+                    message: 'This will permanently clear your entire 30-day score history and domain averages.',
+                    confirmText: 'Reset Scores',
+                    onConfirm: clearAllHistory
+                });
+            });
+
+            // Reset button inside History screen
+            document.getElementById('btn-history-reset').addEventListener('click', () => {
+                openConfirmModal({
+                    title: 'Clear 30-Day History?',
+                    message: 'All recorded attempts from the last 30 days will be deleted.',
+                    confirmText: 'Clear History',
+                    onConfirm: clearAllHistory
+                });
+            });
+
+            // History navigation
+            document.getElementById('btn-close-history').addEventListener('click', () => showScreen('home'));
+            document.getElementById('btn-history-back-bottom').addEventListener('click', () => showScreen('home'));
+
+            // Quiz controls
+            document.getElementById('btn-next-question').addEventListener('click', handleNextStep);
+
+            document.getElementById('btn-exit-quiz').addEventListener('click', () => {
+                openConfirmModal({
+                    title: 'Exit Current Exam?',
+                    message: 'Your progress in this unfinished session will not be added to your 30-day history.',
+                    confirmText: 'Exit Exam',
+                    onConfirm: () => showScreen('home')
+                });
+            });
+
+            // Results screen controls
+            document.getElementById('btn-retake').addEventListener('click', () => {
+                if (state.modeId) startQuiz(state.modeId);
+            });
+
+            document.getElementById('btn-choose-domain').addEventListener('click', () => {
+                showScreen('home');
+            });
+        });
+    </script>
+</body>
+</html>
